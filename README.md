@@ -1,0 +1,35 @@
+# Excel Gate MCP
+
+Deterministic pre-write safety gate for AI agents editing operational Excel workbooks (`.xlsx` / `.xltx`).
+
+AI agents often overwrite formulas with static values, exceed fixed template row walls, break dropdown rules, or strip leading zeros. **Excel Gate MCP** enforces a two-step scan-and-verify gate before saving, rolling back on violations and returning `fix_instructions`.
+
+## Key Capabilities (Free OSS Core ? MIT)
+
+- **`scan_sheet_fragility`**: Detects read-only formula sheets, fixed row capacity walls, dropdown/type validations, leading-zero risk cells, and merged spans.
+- **`verify_and_apply_excel_edit`**: Blocks formula overwrites, row-wall overflows, invalid dropdown values, leading-zero loss, and read-only sheet edits. Writes to `<stem>_verified.xlsx` by default.
+- **Claude Code `PreToolUse` Hook**: Blocks direct `.xlsx` edits via shell `openpyxl` / `pandas` one-liners.
+
+## Free (MIT) vs. Pro Pack ($24 One-Time)
+
+| Capability | Free OSS (MIT) | Pro Pack ($24) |
+| :--- | :--- | :--- |
+| Formula, row-wall, dropdown & leading-zero guards | Included | Included |
+| Claude Code `PreToolUse` shell-write blocker | Included | Included |
+| WASM deep graph checks (`VLOOKUP` drift, merged skeleton, cycles) | ? | Included |
+| Signed HTML audit/diff reports & batch CLI policy templates | ? | Included |
+
+Get **Pro Pack ($24 one-time)**: https://oribo.gumroad.com/l/excel-gate-pro
+
+## Quickstart
+
+1. Install: `python3 -m venv .venv && source .venv/bin/activate && pip install openpyxl`
+2. Add to `.mcp.json`:
+   `{"mcpServers":{"excel-gate":{"command":"/path/to/.venv/bin/python3","args":["/path/to/mcp_server.py"],"env":{"ZTSE_LANG":"en"}}}}`
+3. Claude Code Hook: merge `hooks/claude_settings_snippet.json` into `.claude/settings.json`.
+4. Self-test: `python3 test_oss_guard.py`
+
+## Privacy, Support & License
+
+- **Free Mode**: Runs locally with no network calls.
+- **License**: MIT (`LICENSE`) | **Contact**: `contact@knots-oribo.com`
