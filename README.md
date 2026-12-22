@@ -4,7 +4,7 @@ Deterministic pre-write safety gate for AI agents editing operational Excel work
 
 AI agents often overwrite formulas with static values, exceed fixed template row walls, break dropdown rules, or strip leading zeros. **Excel Gate MCP** enforces a two-step scan-and-verify gate before saving, rolling back on violations and returning `fix_instructions`.
 
-## Key Capabilities (Free OSS Core ? MIT)
+## Key Capabilities (Free OSS Core - MIT)
 
 - **`scan_sheet_fragility`**: Detects read-only formula sheets, fixed row capacity walls, dropdown/type validations, leading-zero risk cells, and merged spans.
 - **`verify_and_apply_excel_edit`**: Blocks formula overwrites, row-wall overflows, invalid dropdown values, leading-zero loss, and read-only sheet edits. Writes to `<stem>_verified.xlsx` by default.
@@ -16,8 +16,9 @@ AI agents often overwrite formulas with static values, exceed fixed template row
 | :--- | :--- | :--- |
 | Formula, row-wall, dropdown & leading-zero guards | Included | Included |
 | Claude Code `PreToolUse` shell-write blocker | Included | Included |
-| WASM deep graph checks (`VLOOKUP` drift, merged skeleton, cycles) | ? | Included |
-| Signed HTML audit/diff reports & batch CLI policy templates | ? | Included |
+| Batch folder scanner CLI (CSV / JSON / HTML) & CI exit codes | - | Included |
+| HMAC-SHA256 signed HTML audit reports & tamper verifier | - | Included |
+| Production policy templates (`strict_finance`, `team_standard`, `audit_readonly`) | - | Included |
 
 Get **Pro Pack ($24 one-time)**: https://oribo.gumroad.com/l/excel-gate-pro
 
