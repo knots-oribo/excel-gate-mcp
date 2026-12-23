@@ -1,6 +1,6 @@
 # Excel Gate MCP
 
-Deterministic pre-write safety gate for AI agents editing operational Excel workbooks (`.xlsx` / `.xltx`).
+Deterministic pre-write safety gate for AI agents editing operational Excel workbooks (`.xlsx` / `.xlsm`).
 
 AI agents often overwrite formulas with static values, exceed fixed template row walls, break dropdown rules, or strip leading zeros. **Excel Gate MCP** enforces a two-step scan-and-verify gate before saving, rolling back on violations and returning `fix_instructions`.
 
