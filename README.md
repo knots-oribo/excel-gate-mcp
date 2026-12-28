@@ -10,9 +10,9 @@ AI agents often overwrite formulas with static values, exceed fixed template row
 - **`verify_and_apply_excel_edit`**: Blocks formula overwrites, row-wall overflows, invalid dropdown values, leading-zero loss, and read-only sheet edits. Writes to `<stem>_verified.xlsx` by default.
 - **Claude Code `PreToolUse` Hook**: Blocks direct `.xlsx` edits via shell `openpyxl` / `pandas` one-liners.
 
-## Free (MIT) vs. Pro Pack ($24 One-Time)
+## Free (MIT) vs. Pro Pack ($12 Early-Bird / Reg. $24)
 
-| Capability | Free OSS (MIT) | Pro Pack ($24) |
+| Capability | Free OSS (MIT) | Pro Pack ($12) |
 | :--- | :--- | :--- |
 | Formula, row-wall, dropdown & leading-zero guards | Included | Included |
 | Claude Code `PreToolUse` shell-write blocker | Included | Included |
@@ -20,7 +20,7 @@ AI agents often overwrite formulas with static values, exceed fixed template row
 | HMAC-SHA256 signed HTML audit reports & tamper verifier | - | Included |
 | Production policy templates (`strict_finance`, `team_standard`, `audit_readonly`) | - | Included |
 
-Get **Pro Pack ($24 one-time)**: https://oribo.gumroad.com/l/excel-gate-pro
+Get **Pro Pack ($12 early-bird one-time, regularly $24)**: https://oribo.gumroad.com/l/excel-gate-pro
 
 ## Quickstart
 
