@@ -7,7 +7,7 @@ AI agents often overwrite formulas with static values, exceed fixed template row
 ## Key Capabilities (Free OSS Core - MIT)
 
 - **`scan_sheet_fragility`**: Detects read-only formula sheets, fixed row capacity walls, dropdown/type validations, leading-zero risk cells, and merged spans.
-- **`verify_and_apply_excel_edit`**: Blocks formula overwrites, row-wall overflows, invalid dropdown values, leading-zero loss, and read-only sheet edits. Writes to `<stem>_verified.xlsx` by default.
+- **`verify_and_apply_excel_edit`**: Blocks formula overwrites, row-wall overflows, invalid dropdown values, leading-zero loss, and read-only sheet edits. Writes to `<stem>_verified<ext>` by default (preserving `.xlsx` or `.xlsm`).
 - **Claude Code `PreToolUse` Hook**: Blocks direct `.xlsx` edits via shell `openpyxl` / `pandas` one-liners.
 
 ## Free (MIT) vs. Pro Pack ($12 Early-Bird / Reg. $24)

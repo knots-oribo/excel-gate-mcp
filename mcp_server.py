@@ -135,7 +135,7 @@ RUNTIME = LazyEscrowRuntime()
 TOOLS_MANIFEST: List[Dict[str, Any]] = [
     {
         "name": "scan_sheet_fragility",
-        "description": "[Required Pre-Edit Safety Scan - Free / Tier 1] Run before editing any Excel workbook (.xlsx / .xltx). Returns a JSON report of read-only formula sheets, fixed row capacity walls (e.g., row 25 limits), data validations (dropdowns, integers, decimals, dates), leading-zero risk cells, and merged cell spans.",
+        "description": "[Required Pre-Edit Safety Scan - Free / Tier 1] Run before editing any Excel workbook (.xlsx / .xlsm). Returns a JSON report of read-only formula sheets, fixed row capacity walls (e.g., row 25 limits), data validations (dropdowns, integers, decimals, dates), leading-zero risk cells, and merged cell spans.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -177,7 +177,7 @@ TOOLS_MANIFEST: List[Dict[str, Any]] = [
                 },
                 "output_path": {
                     "type": "string",
-                    "description": "Optional output path (defaults to '<stem>_verified.xlsx')."
+                    "description": "Optional output path (defaults to '<stem>_verified<ext>', preserving .xlsx or .xlsm)."
                 }
             },
             "required": [
@@ -222,7 +222,8 @@ def handle_tool_call(name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
         tier1_report = run_tier1_scan(excel_path)
 
         # 2. 数式を保持したまま（data_only=False）シート構造を読み込む
-        wb = openpyxl.load_workbook(excel_path, data_only=False)
+        src_ext = excel_path.suffix.lower()
+        wb = openpyxl.load_workbook(excel_path, data_only=False, keep_vba=(src_ext == ".xlsm"))
         current_sheet, merged_spans = load_sheet_as_dict(wb, sheet_name)
         proposed_sheet = deepcopy(current_sheet)
         for coord, val in edits.items():
@@ -293,10 +294,17 @@ def handle_tool_call(name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
 
         if verdict.get("applied"):
             raw_out = arguments.get("output_path")
+            src_ext = excel_path.suffix.lower()
             if raw_out:
                 out_path = resolve_excel_path(str(raw_out))
+                out_ext = out_path.suffix.lower()
+                if src_ext in (".xlsx", ".xlsm") and out_ext != src_ext:
+                    raise ValueError(
+                        f"Output extension ({out_ext}) must match source extension ({src_ext}) to avoid corrupting the workbook."
+                    )
             else:
-                out_path = excel_path.with_name(f"{excel_path.stem}_verified.xlsx")
+                out_ext = src_ext if src_ext in (".xlsx", ".xlsm") else ".xlsx"
+                out_path = excel_path.with_name(f"{excel_path.stem}_verified{out_ext}")
 
             ws = wb[sheet_name]
             for coord, val in edits.items():
@@ -367,7 +375,7 @@ def serve_stdio() -> None:
                     "capabilities": {"tools": {}},
                     "serverInfo": {
                         "name": "ztse-zero-trust-excel",
-                        "version": "0.4.0",
+                        "version": "0.4.1",
                     },
                 }
                 _write_rpc_message({"jsonrpc": "2.0", "id": msg_id, "result": result})
