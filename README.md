@@ -24,6 +24,24 @@ AI agents often overwrite formulas with static values, exceed fixed template row
 
 Get **Pro Pack ($12 early-bird one-time, regularly $24)**: https://oribo.gumroad.com/l/excel-gate-pro
 
+### Need 1-Line `uvx` Setup & Ed25519 Signed Receipts? Try BeanGate MCP
+
+If you want a zero-setup MCP server via `uvx` with **third-party Ed25519 cryptographic audit receipts** (raw cell text and numbers stay local; only structural skeletons and truncated hashes are inspected):
+
+- **Install / Package (MIT)**: `uvx beangate-mcp` ([PyPI](https://pypi.org/project/beangate-mcp/))
+- **500 Inspection Credits ($19 one-time, no subscription)**: https://oribo.gumroad.com/l/beangate-500
+
+```json
+{
+  "mcpServers": {
+    "beangate": {
+      "command": "uvx",
+      "args": ["beangate-mcp"]
+    }
+  }
+}
+```
+
 ## Quickstart
 
 1. Install: `python3 -m venv .venv && source .venv/bin/activate && pip install openpyxl`
@@ -35,4 +53,5 @@ Get **Pro Pack ($12 early-bird one-time, regularly $24)**: https://oribo.gumroad
 ## Privacy, Support & License
 
 - **Free Mode**: Runs locally with no network calls.
+- **BeanGate MCP (Optional Cloud Receipt)**: Only structural cell skeletons and truncated hashes are sent to `beangate.knots-oribo.com`; raw values remain local.
 - **License**: MIT (`LICENSE`) | **Contact**: `contact@knots-oribo.com`
